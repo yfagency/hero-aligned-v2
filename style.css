@@ -1,0 +1,101 @@
+:root {
+  color-scheme: light;
+  --yellow: #ebb20c;
+  --ink: #1c1a16;
+  --grey: #6a6862;
+  --grey-soft: #a4a199;
+  --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  --card-line: rgba(20,18,14,0.12);
+  --card-grey: #8b887f;
+  --card-ink: #1c1a16;
+  --bg: #f2f0ea;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); color: #16140f; -webkit-font-smoothing: antialiased; }
+
+.hero-track { position: relative; height: 320vh; background: var(--bg); }
+.hero-stage {
+  position: sticky; top: 0;
+  height: 100vh; height: 100svh;
+  width: 100%; overflow: hidden;
+}
+
+/* full-bleed field */
+#card { position: absolute; inset: 0; z-index: 1; }
+#field { display: block; width: 100%; height: 100%; }
+
+/* scrim: keep the field clear up top, fade it up under the bottom text block */
+.hero-stage::before {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(0deg,
+    rgba(242,240,234,0.96) 0%,
+    rgba(242,240,234,0.9) 14%,
+    rgba(242,240,234,0.45) 26%,
+    rgba(242,240,234,0) 40%);
+}
+
+/* ---- bottom block: title | body, HUD beneath ------------------------------ */
+.hero-bottom {
+  position: absolute; z-index: 3; left: 0; right: 0; bottom: 0;
+  padding: 0 clamp(20px, 5vw, 90px) clamp(20px, 3.4vh, 40px);
+}
+.foot-cols {
+  display: grid;
+  grid-template-columns: minmax(280px, 44%) 1fr;
+  gap: clamp(24px, 4vw, 72px);
+  align-items: end;
+}
+.foot-title { align-self: end; }
+.eyebrow { font: 500 clamp(10px,0.9vw,12px)/1 var(--mono); letter-spacing: 0.16em; color: var(--grey); margin-bottom: 16px; }
+.headline {
+  font: 700 clamp(30px, 4.4vw, 66px)/1.02 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -0.02em;
+}
+.turn { position: relative; display: inline-block; color: var(--yellow); text-align: center; }
+.turn-a, .turn-b { transition: opacity 0.4s ease; }
+.turn-b { position: absolute; left: 0; top: 0; opacity: 0; }
+.hero-stage.is-aligned .turn-a { opacity: 0; }
+.hero-stage.is-aligned .turn-b { opacity: 1; }
+
+.foot-body { align-self: end; max-width: 520px; padding-bottom: 4px; }
+.subhead { font: 500 clamp(14px,1.15vw,17px)/1.55 "Helvetica Neue", Arial, sans-serif; opacity: 0.9; margin-bottom: 22px; }
+.subhead strong { font-weight: 700; }
+.cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #0e0d0b; color: #f4f1ea; border: none; border-radius: 999px;
+  padding: 13px 22px; font: 500 14px/1 "Helvetica Neue", Arial, sans-serif;
+  cursor: pointer; transition: transform 0.2s ease, background 0.2s ease;
+}
+.cta:hover { background: #1c1a16; transform: translateY(-1px); }
+.cta .arrow { color: var(--yellow); font-size: 15px; }
+
+/* scroll cue — top-right, out of the way of the bottom block */
+.scroll-cue {
+  position: absolute; z-index: 3; right: clamp(20px, 5vw, 90px); top: clamp(20px, 4vh, 40px);
+  font: 600 10px/1 var(--mono); letter-spacing: 0.16em; color: var(--yellow);
+  transition: opacity 0.4s ease; pointer-events: none; white-space: nowrap;
+}
+.scroll-cue span { display: inline-block; animation: nudge 1.6s ease-in-out infinite; }
+@keyframes nudge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+
+.after { min-height: 60vh; display: flex; align-items: center; justify-content: center; }
+.after p { font: 500 clamp(16px,2vw,26px)/1.4 "Helvetica Neue", Arial, sans-serif; color: var(--grey); }
+
+/* ---- responsive ----------------------------------------------------------- */
+@media (max-width: 860px) {
+  .foot-cols { grid-template-columns: 1fr; gap: 16px; }
+  .foot-body { max-width: none; }
+  .headline { font-size: clamp(30px, 7vw, 48px); }
+  .hero-stage::before { background: linear-gradient(0deg,
+    rgba(242,240,234,0.97) 0%, rgba(242,240,234,0.5) 34%, rgba(242,240,234,0) 52%); }
+}
+@media (max-width: 560px) {
+  .headline { font-size: clamp(28px, 8.5vw, 40px); }
+  .subhead { font-size: 14px; margin-bottom: 16px; }
+}
+@media (max-height: 560px) {
+  .headline { font-size: clamp(24px, 5.4vw, 38px); }
+  .subhead { margin-bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .scroll-cue span { animation: none; } }
